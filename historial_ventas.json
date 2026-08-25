@@ -1,0 +1,56 @@
+[
+    {
+        "id_orden": 1001,
+        "fecha_hora": "2026-08-12 10:44:33",
+        "cliente": "Jefferson Guillén",
+        "productos": [
+            {
+                "producto": "Laptop Gamer RGB",
+                "precio": 1100.0
+            },
+            {
+                "producto": "Mouse Inalámbrico",
+                "precio": 35.0
+            }
+        ],
+        "total": "$1135.00",
+        "pago_confirmado": true,
+        "estado_pago": "🟢 CONFIRMADO"
+    },
+    {
+        "id_orden": 1002,
+        "fecha_hora": "2026-08-12 11:41:58",
+        "cliente": "Jefferson Guillén",
+        "productos": [
+            {
+                "producto": "Laptop Gamer RGB",
+                "precio": 1100.0
+            },
+            {
+                "producto": "Mouse Inalámbrico",
+                "precio": 35.0
+            }
+        ],
+        "total": "$1135.00",
+        "pago_confirmado": true,
+        "estado_pago": "🟢 CONFIRMADO"
+    },
+    {
+        "id_orden": 1003,
+        "fecha_hora": "2026-08-12 16:43:06",
+        "cliente": "Jefferson Guillén",
+        "productos": [
+            {
+                "producto": "Laptop Gamer RGB",
+                "precio": 1100.0
+            },
+            {
+                "producto": "Mouse Inalámbrico",
+                "precio": 35.0
+            }
+        ],
+        "total": "$1135.00",
+        "pago_confirmado": true,
+        "estado_pago": "🟢 CONFIRMADO"
+    }
+]

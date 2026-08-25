@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opiniones - ChainaMar</title>
+    <style>
+        /* ESTILOS BASE Y TEMA NEÓN */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #1a0518;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ENCABEZADO ADAPTATIVO */
+        header {
+            background-color: #2c0b29;
+            border-bottom: 2px solid #eb25d1;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(235, 37, 209, 0.3);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.activo {
+            color: #eb25d1;
+        }
+
+        /* CONTENEDOR PRINCIPAL RESPONSIVO */
+        .contenedor {
+            max-width: 800px;
+            width: 100%;
+            margin: 20px auto;
+            padding: 0 15px;
+            flex: 1;
+        }
+
+        h1 {
+            color: #ffd700;
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #ddd;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* FORMULARIO DE COMENTARIOS */
+        .tarjeta-form {
+            background: #2c0b29;
+            border: 1px solid #eb25d1;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .tarjeta-form h2 {
+            color: #eb25d1;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .grupo-campo {
+            margin-bottom: 15px;
+        }
+
+        .grupo-campo label {
+            display: block;
+            font-size: 13px;
+            color: #ffd700;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .grupo-campo input, 
+        .grupo-campo select, 
+        .grupo-campo textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #eb25d1;
+            background: #111827;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .grupo-campo textarea {
+            resize: none;
+            height: 100px;
+        }
+
+        .caja-contador {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 4px;
+        }
+
+        .btn-enviar {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #b4166d, #eb25d1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-enviar:active {
+            transform: scale(0.98);
+        }
+
+        /* LISTA DE COMENTARIOS PUBLICADOS */
+        .seccion-comentarios h2 {
+            color: #ffd700;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .tarjeta-comentario {
+            background: #2c0b29;
+            border-left: 4px solid #eb25d1;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .cabecera-comentario {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .nombre-cliente {
+            font-weight: bold;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .estrellas {
+            color: #ffd700;
+            font-size: 14px;
+        }
+
+        .texto-comentario {
+            color: #ddd;
+            font-size: 14px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .fecha-comentario {
+            font-size: 11px;
+            color: #888;
+            margin-top: 8px;
+            text-align: right;
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            background-color: #2c0b29;
+            border-top: 1px solid #eb25d1;
+            text-align: center;
+            padding: 15px;
+            margin-top: auto;
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        /* ADAPTACIÓN ESPECÍFICA PARA MÓVILES PANTALLA PEQUEÑA */
+        @media (max-width: 480px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav {
+                justify-content: center;
+            }
+
+            h1 { font-size: 22px; }
+            .tarjeta-form { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+
+ <header>
+        <div class="logo">💻 ChainaMar</div>
+        <div class="menu-container">
+            <nav id="menuDesplegable">
+                <a href="index.html">Inicio</a>
+                <a href="cuenta_usuario.html">Regístrate</a>
+                <a href="productos.html">Productos</a>
+                <a href="nosotros.html">Acerca de Nosotros</a>
+                <a href="mis_compras.html">Compras hechas</a>
+                <a href="favoritos.html">Productos favoritos</a> 
+                <a href="comentarios.html">Opiniones</a>
+                <a href="horarios.html">Horarios</a>
+            </nav>
+        </div>
+    </header>
+
+
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="contenedor">
+        <h1>💬 Opiniones de Clientes</h1>
+        <p class="subtitulo">Déjanos tus comentarios y sugerencias sobre tu experiencia en ChainaMar.</p>
+
+        <!-- FORMULARIO -->
+        <div class="tarjeta-form">
+            <h2>Escribe tu comentario</h2>
+            <form id="formComentario" onsubmit="guardarComentario(event)">
+                <div class="grupo-campo">
+                    <label for="nombre">Tu Nombre</label>
+                    <input type="text" id="nombre" placeholder="Ej. Sofia López" required maxlength="40">
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="calificacion">Calificación</label>
+                    <select id="calificacion" required>
+                        <option value="5">⭐⭐⭐⭐⭐ (Excelente)</option>
+                        <option value="4">⭐⭐⭐⭐ (Muy buena)</option>
+                        <option value="3">⭐⭐⭐ (Aceptable)</option>
+                        <option value="2">⭐⭐ (Regular)</option>
+                        <option value="1">⭐ (Mala)</option>
+                    </select>
+                </div>
+
+                <div class="grupo-campo">
+                    <label for="mensaje">Comentario</label>
+                    <!-- Límite adecuado de 280 caracteres -->
+                    <textarea id="mensaje" maxlength="280" placeholder="¿Qué opinas sobre el sitio web o nuestros productos?" required></textarea>
+                    <div class="caja-contador">
+                        <span>Límite de caracteres</span>
+                        <span><strong id="caracteresRestantes">280</strong> restantes</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-enviar">Publicar Comentario</button>
+            </form>
+        </div>
+
+        <!-- LISTA DE COMENTARIOS -->
+        <div class="seccion-comentarios">
+            <h2>Lo que dicen nuestros usuarios</h2>
+            <div id="contenedorComentarios"></div>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p><strong>ChainaMar</strong> — Tu tienda de tecnología favorita.</p>
+        <p>© 2026 Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- LÓGICA DE JAVASCRIPT -->
+    <script>
+        const MAX_CHARS = 280;
+        const textarea = document.getElementById('mensaje');
+        const contador = document.getElementById('caracteresRestantes');
+
+        // 1. Contador de caracteres en tiempo real
+        textarea.addEventListener('input', function() {
+            const restantes = MAX_CHARS - textarea.value.length;
+            contador.textContent = restantes;
+            
+            if (restantes < 20) {
+                contador.style.color = '#ff5555';
+            } else {
+                contador.style.color = '#aaa';
+            }
+        });
+
+        // 2. Cargar comentarios al abrir la página
+        document.addEventListener("DOMContentLoaded", function() {
+            cargarComentarios();
+        });
+
+        // 3. Guardar nuevo comentario
+        function guardarComentario(event) {
+            event.preventDefault();
+
+            const nombre = document.getElementById('nombre').value;
+            const calificacion = parseInt(document.getElementById('calificacion').value);
+            const mensaje = document.getElementById('mensaje').value;
+
+            const nuevoComentario = {
+                id: Date.now(),
+                cliente: nombre,
+                calificacion: calificacion,
+                mensaje: mensaje,
+                fecha: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+
+            let comentarios = JSON.parse(localStorage.getItem('comentariosChainaMar')) || obtenerComentariosIniciales();
+            comentarios.unshift(nuevoComentario);
+            localStorage.setItem('comentariosChainaMar', JSON.stringify(comentarios));
+
+            document.getElementById('formComentario').reset();
+            contador.textContent = MAX_CHARS;
+            cargarComentarios();
+        }
+
+        // 4. Mostrar comentarios en pantalla
+        function cargarComentarios() {
+            const contenedor = document.getElementById('contenedorComentarios');
+            let comentarios = JSON.parse(localStorage.getItem('comentariosChainaMar')) || obtenerComentariosIniciales();
+
+            contenedor.innerHTML = "";
+            comentarios.forEach(c => {
+                const estrellas = "⭐".repeat(c.calificacion);
+                const tarjeta = document.createElement('div');
+                tarjeta.className = 'tarjeta-comentario';
+                tarjeta.innerHTML = `
+                    <div class="cabecera-comentario">
+                        <span class="nombre-cliente">${c.cliente}</span>
+                        <span class="estrellas">${estrellas}</span>
+                    </div>
+                    <div class="texto-comentario">${c.mensaje}</div>
+                    <div class="fecha-comentario">${c.fecha}</div>
+                `;
+                contenedor.appendChild(tarjeta);
+            });
+        }
+
+        // Comentarios predeterminados de muestra si el sitio está limpio
+        function obtenerComentariosIniciales() {
+            return [
+                {
+                    id: 1,
+                    cliente: "Carlos M.",
+                    calificacion: 5,
+                    mensaje: "La interfaz neón está increíble y fue muy fácil realizar mi pedido de los audífonos.",
+                    fecha: "15/8/2026 14:30"
+                },
+                {
+                    id: 2,
+                    cliente: "Andrea R.",
+                    calificacion: 4,
+                    mensaje: "Muy buena tienda, la compra del monitor se procesó super rápido.",
+                    fecha: "16/8/2026 09:15"
+                }
+            ];
+        }
+    </script>
+</body>
+</html>

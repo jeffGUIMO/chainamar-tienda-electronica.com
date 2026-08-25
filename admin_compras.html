@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+      <link rel="icon" type="image/png" href="https://www.shutterstock.com/image-photo/hand-touching-digital-shopping-cart-260nw-2765962315.jpg">  
+ <header>
+
+
+
+     <link rel="stylesheet" href="Estilos.css">
+    <link rel="stylesheet" href="estilo_cuentas.css">
+      
+    </header>
+
+    <main class="contenedor-historial">
+        <h2>📋 Reporte General de Compras</h2>
+        <p class="subtitulo-admin">Información sobre clientes, pedidos e inspección de pagos.</p>
+
+        <div id="lista-pedidos" class="grid-pedidos">
+            <!-- Los pedidos se generarán dinámicamente aquí -->
+        </div>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('menuDesplegable').classList.toggle('mostrar');
+        }
+
+        window.onload = function() {
+            const contenedor = document.getElementById('lista-pedidos');
+            const ventas = JSON.parse(localStorage.getItem('ventasChainaMar')) || [];
+
+            if (ventas.length === 0) {
+                contenedor.innerHTML = `<div class="sin-ventas"><p>No hay compras registradas aún.</p></div>`;
+                return;
+            }
+
+            let html = "";
+            ventas.forEach(v => {
+                let itemsHtml = v.productos.map(p => `<li>${p.nombre} - <strong>$${p.precio}</strong></li>`).join('');
+                
+                html += `
+                    <div class="tarjeta-pedido">
+                        <div class="encabezado-pedido">
+                            <span class="id-orden">Orden #${v.id}</span>
+                            <span class="badge-pago ${v.pagoConfirmado ? 'confirmado' : 'pendiente'}">
+                                ${v.pagoConfirmado ? '🟢 PAGO CONFIRMADO' : '🔴 PAGO PENDIENTE'}
+                            </span>
+                        </div>
+                        <div class="cuerpo-pedido">
+                            <p><strong>👤 Cliente:</strong> ${v.cliente}</p>
+                            <p><strong>📧 Correo:</strong> ${v.correo || 'No especificado'}</p>
+                            <p><strong>📅 Fecha:</strong> ${v.fecha}</p>
+                            
+                            <div class="lista-productos">
+                                <p><strong>🛒 Productos Comprados:</strong></p>
+                                <ul>${itemsHtml}</ul>
+                            </div>
+                            
+                            <p class="monto-total">Total: <span>${v.total}</span></p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            contenedor.innerHTML = html;
+        };
+    </script>
+
+
+<!-- VENTANA FLOTANTE (MODAL) DE COMPRA CON TARJETA -->
+<div id="ventanaCompra" class="modal-oculto">
+    <div class="modal-contenido">
+        <span class="cerrar-modal" onclick="cerrarModal()">&times;</span>
+        
+        <div class="modal-cabecera">
+            <div class="icono-tarjeta">💳</div>
+            <h2>Pago Seguro</h2>
+            <p>Ingresa tus datos para confirmar tu pedido.</p>
+        </div>
+
+        <!-- Formulario de Pago -->
+        <form id="formularioPago" onsubmit="procesarPago(event)">
+            <div class="grupo-input">
+                <label for="titular">Nombre en la tarjeta</label>
+                <input type="text" id="titular" name="titular" placeholder="Ej. Jefferson Guillén" maxlength="40" required>
+            </div>
+            
+            <div class="grupo-input" style="margin-top: 12px;">
+                <label for="tarjeta">Número de Tarjeta</label>
+                <input type="text" id="tarjeta" name="tarjeta" placeholder="0000 0000 0000 0000" maxlength="19" required>
+            </div>
+            
+            <div class="fila-inputs" style="margin-top: 12px;">
+                <div class="grupo-input medio">
+                    <label for="expiracion">Vencimiento</label>
+                    <input type="text" id="expiracion" name="expiracion" placeholder="MM/AA" maxlength="5" required>
+                </div>
+                <div class="grupo-input medio">
+                    <label for="cvv">CVV</label>
+                    <input type="password" id="cvv" name="cvv" placeholder="123" maxlength="4" required>
+                </div>
+            </div>
+
+            <button type="submit" id="btnConfirmar" class="btn-dinamico" style="margin-top: 20px;">
+                <span class="texto-btn">Confirmar Compra</span>
+                <div class="spinner oculto" id="iconoCarga"></div>
+            </button>
+        </form>
+        
+        <!-- Mensaje de éxito animado -->
+        <div id="mensajeExito" class="oculto">
+            <div class="circulo-exito">
+                <span class="marca-verificacion">✔</span>
+            </div>
+            <h3 class="texto-exito">¡Compra Exitosa!</h3>
+            <p class="detalle-exito">Tu pago ha sido aprobado y el pedido fue enviado a la base de datos.</p>
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPT CORREGIDO PARA GUARDAR LA COMPRA EN ADMIN_COMPRAS -->
+<script>
+    function abrirModal() {
+        document.getElementById("ventanaCompra").style.display = "flex";
+    }
+
+    function cerrarModal() {
+        document.getElementById("ventanaCompra").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+        let modal = document.getElementById("ventanaCompra");
+        if (event.target == modal) {
+            cerrarModal();
+        }
+    }
+
+    // ==========================================
+    // PROCESAMIENTO Y REGISTRO DE COMPRA
+    // ==========================================
+    function procesarPago(event) {
+        event.preventDefault();
+
+        const btn = document.getElementById("btnConfirmar");
+        const textoBtn = btn.querySelector(".texto-btn");
+        const iconoCarga = document.getElementById("iconoCarga");
+        const formulario = document.getElementById("formularioPago");
+        const mensajeExito = document.getElementById("mensajeExito");
+        const cabeceraModal = document.querySelector(".modal-cabecera");
+
+        // 1. Estado visual "Procesando"
+        btn.disabled = true;
+        textoBtn.textContent = "Procesando pago...";
+        iconoCarga.classList.remove("oculto");
+
+        // 2. Obtener los datos del titular y del cliente registrado
+        const nombreTitular = document.getElementById("titular").value;
+        const usuarioSesion = JSON.parse(localStorage.getItem('usuarioChainaMar')) || {};
+
+        // 3. Simular verificación bancaria de 1.5 segundos
+        setTimeout(() => {
+            // Guardamos la orden directamente en el historial para 'admin_compras.html'
+            let ventas = JSON.parse(localStorage.getItem('ventasChainaMar')) || [];
+
+            const nuevaOrden = {
+                id: 1000 + ventas.length + 1,
+                cliente: usuarioSesion.nombre || nombreTitular,
+                correo: usuarioSesion.correo || 'cliente@chainamar.com',
+                productos: [
+                    { nombre: "Combo Electrónico ChainaMar", precio: 120 }
+                ],
+                total: "$120.00",
+                pagoConfirmado: true, // Queda marcado como Pago Confirmado 🟢
+                fecha: new Date().toLocaleString()
+            };
+
+            ventas.push(nuevaOrden);
+            localStorage.setItem('ventasChainaMar', JSON.stringify(ventas));
+
+            // 4. Mostrar pantalla de éxito
+            formulario.classList.add("oculto");
+            cabeceraModal.classList.add("oculto");
+            mensajeExito.classList.remove("oculto");
+
+            // 5. Cierre automático del modal
+            setTimeout(() => {
+                cerrarModal();
+
+                // Restaurar formulario para futuras compras
+                setTimeout(() => {
+                    formulario.reset();
+                    formulario.classList.remove("oculto");
+                    cabeceraModal.classList.remove("oculto");
+                    mensajeExito.classList.add("oculto");
+                    btn.disabled = false;
+                    textoBtn.textContent = "Confirmar Compra";
+                    iconoCarga.classList.add("oculto");
+                }, 500);
+            }, 3000);
+
+        }, 1500);
+    }
+</script>
+
+</body>
+</html>

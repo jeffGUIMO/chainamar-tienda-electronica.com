@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+
+
+<head>
+
+    <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtwqCh-hZzYfX6Vo2pwXHyDwO8EUbChLONBSusVS_0E8D0pFQ9Ckt6XOa9&s=10">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Productos - Chainamar</title>
+    <!-- Mismo archivo de estilos de la página principal -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- CABECERA -->
+
+ <header>
+        <div class="logo">💻 ChainaMar</div>
+        <div class="menu-container">
+            <button class="menu-btn" onclick="toggleMenu(event)">Menú ☰</button>
+            <nav id="menuDesplegable">
+                <a href="index.html">inicio</a>
+                <a href="cuenta_usuario.html">Regístrate</a>
+                <a href="nosotros.html">Acerca de Nosotros</a>
+                <a href="mis_compras.html">Compras hechas</a>
+                <a href="favoritos.html">Productos favoritos</a> 
+                <a href="comentarios.html">Opiniones</a>
+                <a href="horarios.html">Horarios</a>
+            </nav>
+        </div>
+    </header>
+
+
+
+    <!-- CATÁLOGO DE PRODUCTOS (15 Artículos) -->
+    <section class="productos">
+        <h2>Catálogo Completo</h2>
+        
+         <!-- Producto 1 -->
+        <div class="grid">
+
+
+
+
+
+            
+
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('Computadora Gamer', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80" alt="Computadora Gamer">
+                <h3>Computadora Gamer</h3>
+                <p>Procesador Intel Core i7, 16GB RAM, SSD 1TB.</p>
+                <div class="precio">$1,250</div>
+                <!-- El onclick="abrirModal()" es la instrucción que abre la ventana flotante -->
+                <button onclick="abrirModal('Procesador Intel Core i7, 16GB RAM, SSD 1TB')">Comprar</button>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('Teclado HP Pavilion', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80" alt="Laptop HP">
+                <h3>Teclado HP Pavilion</h3>
+                <p>Ideal para estudio, trabajo y entretenimiento ligero.</p>
+                <div class="precio">$850</div>
+                <button onclick="abrirModal('Teclado HP Pavilion', 850)">Comprar</button>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('PlayStation 5', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80" alt="PlayStation 5">
+                <h3>PlayStation 5</h3>
+                <p>Consola de última generación con SSD ultrarrápido y control DualSense.</p>
+                <div class="precio">$699</div>
+                <button onclick="abrirModal('PlayStation 5', 699)">Comprar</button>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('Mouse Gamer RGB', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80" alt="Mouse Gamer RGB">
+                <h3>Mouse Gamer RGB</h3>
+                <p>Sensor óptico de alta precisión 16000 DPI y luces ajustables.</p>
+                <div class="precio">$45</div>
+                <button onclick="abrirModal('Mouse Gamer RGB', 45)">Comprar</button>
+            </div>
+
+            <!-- Producto 5 -->
+
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('Videojuegos PS5', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=800&q=80" alt="Juegos PS5">
+                <h3>Videojuegos PS5</h3>
+                <p>Los mejores títulos exclusivos en formato físico.</p>
+                <div class="precio">$59</div>
+                <button onclick="abrirModal('Videojuegos PS5', 59)">Comprar</button>
+            </div>
+
+            <!-- Producto 6 -->
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('Monitor UltraWide 27', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80" alt="Monitor 27 pulgadas">
+                <h3>Monitor UltraWide 27"</h3>
+                <p>Pantalla Full HD de 165Hz con tiempo de respuesta de 1ms.</p>
+                <div class="precio">$299</div>
+                <button onclick="abrirModal(' Monitor UltraWide 27', 299)">Comprar</button>
+            </div>
+
+            <!-- Producto 7 -->
+             <div class="card">
+             <span class="estrella-fav" onclick="toggleFavorito('Teclado Mecánico', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=800&q=80" alt="Teclado Mecánico">
+                <h3>Teclado Mecánico</h3>
+                <p>Switches azules táctiles, diseño tenkeyless y RGB programable.</p>
+                <div class="precio">$85</div>
+                <button onclick="abrirModal('Teclado Mecanico', 85)">Comprar</button>
+            </div>
+
+            <!-- Producto 8 -->
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('Auriculares Pro ANC', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=800&q=80" alt="Auriculares Bluetooth">
+                <h3>Auriculares Pro ANC</h3>
+                <p>Cancelación de ruido activa, batería de 40 horas y sonido Hi-Res.</p>
+                <div class="precio">$120</div>
+                <button onclick="abrirModal('Auriculares PRO ANC', 120)">Comprar</button>
+            </div>
+
+            <!-- Producto 9 -->
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('Tarjeta Grafica RTX 4070', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=800&q=80" alt="Tarjeta Gráfica">
+                <h3>Tarjeta Gráfica RTX 4070</h3>
+                <p>Potencia gráfica de nueva generación con DLSS 3 y Ray Tracing.</p>
+                <div class="precio">$650</div>
+                <button onclick="abrirModal('Tarjeta Grafica RTX 4070', 650)">Comprar</button>
+            </div>
+
+            <!-- Producto 10 -->
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('Silla Ergonómica Pro', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80" alt="Silla Gamer">
+                <h3>Silla Ergonómica Pro</h3>
+                <p>Soporte lumbar ajustable, reclinable a 180 grados y cuero sintético.</p>
+                <div class="precio">$210</div>
+                <button onclick="abrirModal('Silla Ergonomica Pro', 210)">Comprar</button>
+            </div>
+
+            <!-- Producto 11 -->
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('SSD M.2 NVMe 2TB', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=800&q=80" alt="Disco Duro SSD">
+                <h3>SSD M.2 NVMe 2TB</h3>
+                <p>Velocidades de lectura de hasta 7000 MB/s. Adiós a las pantallas de carga.</p>
+                <div class="precio">$130</div>
+                <button onclick="abrirModal('SDD M.2 NVMe 2TB')">Comprar</button>
+            </div>
+
+            <!-- Producto 12 -->
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('Micrófono Studio Cast ', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80" alt="Micrófono USB">
+                <h3>Micrófono Studio Cast</h3>
+                <p>Condensador USB ideal para streaming, podcasts y videollamadas.</p>
+                <div class="precio">$75</div>
+                <button onclick="abrirModal('MicrófonoStudio Cast', 75)">Comprar</button>
+            </div>
+
+            <!-- Producto 13 -->
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('Webcam Stream 1080p', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1626218174358-7769486c4b79?auto=format&fit=crop&w=800&q=80" alt="Webcam 1080p">
+                <h3>Webcam Stream 1080p</h3>
+                <p>Grabación a 60fps con anillo de luz LED integrado y autoenfoque.</p>
+                <div class="precio">$55</div>
+                <button onclick="abrirModal('Webcam stream 1080p', 55)">Comprar</button>
+            </div>
+
+            <!-- Producto 14 -->
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('Smartwatch Fit Pro', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=80" alt="Smartwatch">
+                <h3>Smartwatch Fit Pro</h3>
+                <p>Monitor de ritmo cardíaco, oxímetro, GPS y resistencia al agua.</p>
+                <div class="precio">$150</div>
+ <button onclick="abrirModal('Smartwatch Fit Pro', 150)">Comprar</button>
+            </div>
+            </div>
+
+            <!-- Producto 15 -->
+          
+    </section>
+
+ <!-- VENTANA FLOTANTE (MODAL) DE COMPRA CON TARJETA -->
+    <div id="ventanaCompra" class="modal-oculto">
+        <div class="modal-contenido animacion-entrada">
+            <span class="cerrar-modal" onclick="cerrarModal()">&times;</span>
+            
+            <div class="modal-cabecera">
+                <div class="icono-tarjeta">💳</div>
+                <h2>Pago Seguro</h2>
+                <p>Ingresa tus datos para confirmar tu pedido.</p>
+            </div>
+<br>
+            <!-- Formulario de Pago -->
+            <form id="formularioPago" onsubmit="procesarPago(event)">
+                <div class="grupo-input">
+                    <label for="titular">Tu nombre</label>
+                    <input type="text" id="titular" name="titular" placeholder="" maxlength="40" required>
+                </div>
+                <br>
+                <div class="grupo-input">
+                    <label for="tarjeta">Número de Tarjeta</label>
+                    <input type="text" id="tarjeta" name="tarjeta" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                </div>
+                <br>
+                <div class="fila-inputs">
+                    <div class="grupo-input medio">
+                        <label for="expiracion">Vencimiento</label>
+                        <input type="text" id="expiracion" name="expiracion" placeholder="MM/AA" maxlength="5" required>
+                    </div>
+                    <br>
+                    <div class="grupo-input medio">
+                        <label for="cvv">CVV</label>
+                        <input type="password" id="cvv" name="cvv" placeholder=" " maxlength="4" required>
+                    </div>
+                </div>
+<br>
+                <!-- Botón Dinámico con Gradiente -->
+                <button type="submit" id="btnConfirmar" class="btn-dinamico">
+                    <span class="texto-btn">Confirmar Compra</span>
+                    <div class="spinner oculto" id="iconoCarga"></div>
+                </button>
+            </form>
+            
+            <!-- Mensaje de éxito animado -->
+            <div id="mensajeExito" class="oculto">
+                <div class="circulo-exito">
+                    <span class="marca-verificacion">✔</span>
+                </div>
+                <h3 class="texto-exito">¡Compra Exitosa!</h3>
+                <p class="detalle-exito">Tu pago ha sido aprobado y tu pedido está en camino.</p>
+            </div>
+        </div>
+    </div>
+
+<!-- SCRIPT PARA CONTROLAR EL MODAL Y ENVIAR DATOS EN SEGUNDO PLANO -->
+    <script>
+        // Funciones para abrir y cerrar la ventana
+        function abrirModal() {
+            document.getElementById("ventanaCompra").style.display = "flex";
+        }
+
+        function cerrarModal() {
+            document.getElementById("ventanaCompra").style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            let modal = document.getElementById("ventanaCompra");
+            if (event.target == modal) {
+                cerrarModal();
+            }
+        }
+
+        // ==========================================
+        // ENVÍO DE DATOS EN SEGUNDO PLANO (FETCH)
+        // ==========================================
+   
+
+function procesarPago(event) {
+    event.preventDefault(); // Evita que la página se recargue
+
+    const btn = document.getElementById("btnConfirmar");
+    const textoBtn = btn ? btn.querySelector(".texto-btn") : null;
+    const iconoCarga = document.getElementById("iconoCarga");
+    const formulario = document.getElementById("formularioPago");
+    const mensajeExito = document.getElementById("mensajeExito");
+    const cabeceraModal = document.querySelector(".modal-cabecera");
+
+    // 1. Efecto visual de "Procesando..."
+    btn.disabled = true;
+    if (textoBtn) textoBtn.textContent = "Procesando pago...";
+    if (iconoCarga) iconoCarga.classList.remove("oculto");
+
+    // 2. Tomar datos del titular y de la sesión del usuario si está registrado
+    const titular = document.getElementById("titular").value;
+    const usuarioSesion = JSON.parse(localStorage.getItem('usuarioChainaMar')) || {};
+
+    // 3. Simulación de cobro (1.5 segundos) y guardado en memoria local
+    setTimeout(() => {
+        // Obtenemos las compras anteriores
+        let ventas = JSON.parse(localStorage.getItem('ventasChainaMar')) || [];
+
+        // Creamos la nueva orden de compra
+        const nuevaOrden = {
+            id: 1000 + ventas.length + 1,
+            cliente: usuarioSesion.nombre || titular,
+            correo: usuarioSesion.correo || 'cliente@chainamar.com',
+            productos: [
+                { nombre: "Producto adquirido en tienda", precio: 120 }
+            ],
+            total: "$120.00",
+            pagoConfirmado: true, // Queda marcado como confirmado
+            fecha: new Date().toLocaleString()
+        };
+
+        // Guardamos la orden para que 'admin_compras.html' la lea
+        ventas.push(nuevaOrden);
+        localStorage.setItem('ventasChainaMar', JSON.stringify(ventas));
+
+        // 4. Mostrar animación de éxito en el modal
+        formulario.classList.add("oculto");
+        if (cabeceraModal) cabeceraModal.classList.add("oculto");
+        mensajeExito.classList.remove("oculto");
+
+        // 5. Cerrar el modal y restaurar el formulario
+        setTimeout(() => {
+            cerrarModal();
+
+            setTimeout(() => {
+                formulario.reset();
+                formulario.classList.remove("oculto");
+                if (cabeceraModal) cabeceraModal.classList.remove("oculto");
+                mensajeExito.classList.add("oculto");
+                btn.disabled = false;
+                if (textoBtn) textoBtn.textContent = "Confirmar Compra";
+                if (iconoCarga) iconoCarga.classList.add("oculto");
+            }, 500);
+        }, 3000);
+
+    }, 1500);
+}
+
+    </script>
+
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p><strong>ChainaMar</strong></p>
+        <p>Tu tienda de tecnología favorita.</p>
+        <p>© 2026 Todos los derechos reservados.</p>
+  <!-- PIE DE PÁGINA -->
+    <footer>
+        <p><strong>ChainaMar</strong></p>
+        <p>Tu tienda de tecnología favorita.</p>
+        <p>© 2026 Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- SCRIPT PRINCIPAL UNIFICADO -->
+    <script>
+    // Variable global para guardar temporalmente qué producto se va a comprar
+    let productoSeleccionado = { nombre: "Producto General", precio: 0 };
+
+    // ==========================================
+    // 1. CONTROL DE LA VENTANA FLOTANTE (MODAL)
+    // ==========================================
+    // Ahora recibe el Nombre y el Precio desde el botón del HTML
+    function abrirModal(nombre, precio) {
+        if (nombre && precio !== undefined) {
+            productoSeleccionado = {
+                nombre: nombre,
+                precio: parseFloat(precio)
+            };
+        }
+        document.getElementById("ventanaCompra").style.display = "flex";
+    }
+
+    function cerrarModal() {
+        document.getElementById("ventanaCompra").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+        let modal = document.getElementById("ventanaCompra");
+        if (event.target == modal) {
+            cerrarModal();
+        }
+    }
+
+    // ==========================================
+    // 2. FORMATEO AUTOMÁTICO DE INPUTS DE TARJETA
+    // ==========================================
+    document.addEventListener("DOMContentLoaded", function() {
+        const inputTarjeta = document.getElementById('tarjeta');
+        const inputExpiracion = document.getElementById('expiracion');
+
+        if (inputTarjeta) {
+            inputTarjeta.addEventListener('input', function (e) {
+                let valor = e.target.value.replace(/\D/g, ''); // Quita letras
+                valor = valor.replace(/(\d{4})/g, '$1 ').trim(); // Agrega espacio cada 4 dígitos
+                e.target.value = valor;
+            });
+        }
+
+        if (inputExpiracion) {
+            inputExpiracion.addEventListener('input', function (e) {
+                let valor = e.target.value.replace(/\D/g, '');
+                if (valor.length > 2) {
+                    valor = valor.substring(0, 2) + '/' + valor.substring(2, 4);
+                }
+                e.target.value = valor;
+            });
+        }
+    });
+
+    // ==========================================
+    // 3. PROCESAR PAGO Y GUARDAR EN ADMIN_COMPRAS
+    // ==========================================
+    function procesarPago(event) {
+        event.preventDefault(); // Evita que la página se recargue
+
+        const btn = document.getElementById("btnConfirmar");
+        const textoBtn = btn ? btn.querySelector(".texto-btn") : null;
+        const iconoCarga = document.getElementById("iconoCarga");
+        const formulario = document.getElementById("formularioPago");
+        const mensajeExito = document.getElementById("mensajeExito");
+        const cabeceraModal = document.querySelector(".modal-cabecera");
+
+        // Estado visual: Procesando
+        btn.disabled = true;
+        btn.classList.add("procesando");
+        if (textoBtn) textoBtn.textContent = "Procesando pago...";
+        if (iconoCarga) iconoCarga.classList.remove("oculto");
+
+        // Recolectar datos del usuario
+        const titular = document.getElementById("titular").value;
+        const usuarioSesion = JSON.parse(localStorage.getItem('usuarioChainaMar')) || {};
+
+        // Simular aprobación de pago
+        setTimeout(() => {
+            let ventas = JSON.parse(localStorage.getItem('ventasChainaMar')) || [];
+
+            // Guardar la compra REAL con el producto y precio dinámico
+            const nuevaOrden = {
+                id: 1000 + ventas.length + 1,
+                cliente: usuarioSesion.nombre || titular,
+                correo: usuarioSesion.correo || 'cliente@chainamar.com',
+                productos: [
+                    { 
+                        nombre: productoSeleccionado.nombre, 
+                        precio: productoSeleccionado.precio 
+                    }
+                ],
+                total: `$${productoSeleccionado.precio.toFixed(2)}`,
+                pagoConfirmado: true,
+                fecha: new Date().toLocaleString()
+            };
+
+            ventas.push(nuevaOrden);
+            localStorage.setItem('ventasChainaMar', JSON.stringify(ventas));
+
+            // Mostrar éxito
+            formulario.classList.add("oculto");
+            if (cabeceraModal) cabeceraModal.classList.add("oculto");
+            mensajeExito.classList.remove("oculto");
+
+            // Cerrar modal automáticamente
+            setTimeout(() => {
+                cerrarModal();
+
+                setTimeout(() => {
+                    formulario.reset();
+                    formulario.classList.remove("oculto");
+                    if (cabeceraModal) cabeceraModal.classList.remove("oculto");
+                    mensajeExito.classList.add("oculto");
+                    btn.disabled = false;
+                    btn.classList.remove("procesando");
+                    if (textoBtn) textoBtn.textContent = "Confirmar Compra";
+                    if (iconoCarga) iconoCarga.classList.add("oculto");
+                }, 500);
+            }, 2500);
+
+        }, 1200);
+    }
+
+    // ==========================================
+    // 4. SISTEMA DE FAVORITOS (ESTRELLAS)
+    // ==========================================
+    function toggleFavorito(nombreProducto, elementoEstrella) {
+        let favoritos = JSON.parse(localStorage.getItem('favoritosTienda')) || [];
+        
+        if (favoritos.includes(nombreProducto)) {
+            favoritos = favoritos.filter(item => item !== nombreProducto);
+            elementoEstrella.classList.remove('activa');
+            elementoEstrella.innerText = "☆";
+        } else {
+            favoritos.push(nombreProducto);
+            elementoEstrella.classList.add('activa');
+            elementoEstrella.innerText = "★";
+        }
+        
+        localStorage.setItem('favoritosTienda', JSON.stringify(favoritos));
+    }
+
+    // Cargar estado de estrellas guardadas
+    window.onload = function() {
+        let favoritos = JSON.parse(localStorage.getItem('favoritosTienda')) || [];
+        let estrellas = document.querySelectorAll('.estrella-fav');
+        
+        estrellas.forEach(estrella => {
+            let onclickAttr = estrella.getAttribute('onclick');
+            if(onclickAttr) {
+                let match = onclickAttr.match(/'([^']+)'/);
+                if (match && favoritos.includes(match[1])) {
+                    estrella.classList.add('activa');
+                    estrella.innerText = "★";
+                }
+            }
+        });
+    };
+
+    // ==========================================
+    // 5. MENÚ DESPLEGABLE DE NAVEGACIÓN
+    // ==========================================
+    function toggleMenu() {
+        const menu = document.getElementById('menuDesplegable');
+        if (menu) menu.classList.toggle('mostrar');
+    }
+</script>
+</body>
+</html>

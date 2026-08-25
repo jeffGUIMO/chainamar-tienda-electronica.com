@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+
+
+
+<head>
+
+
+        <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtwqCh-hZzYfX6Vo2pwXHyDwO8EUbChLONBSusVS_0E8D0pFQ9Ckt6XOa9&s=10">
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicio al Cliente | ChainaMar</title>
+    <!-- Enlazamos tu CSS principal y el nuevo CSS exclusivo de esta página -->
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="estilo_servicios.css">
+</head>
+<body>
+
+    <!-- HEADER CON EL MENÚ DESPLEGABLE -->
+ <header>
+        <div class="logo">💻 ChainaMar</div>
+        <div class="menu-container">
+            <button class="menu-btn" onclick="toggleMenu(event)">Menú ☰</button>
+            <nav id="menuDesplegable">
+                <a href="index.html">inicio</a>
+                <a href="cuenta_usuario.html">Regístrate</a>
+                <a href="productos.html">Productos</a>
+                <a href="nosotros.html">Acerca de Nosotros</a>
+                <a href="mis_compras.html">Compras hechas</a>
+                <a href="favoritos.html">Productos favoritos</a> 
+                <a href="comentarios.html">Opiniones</a>
+                <a href="horarios.html">Horarios</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL: CAJA DE PROBLEMAS -->
+    <main class="contenedor-servicio">
+        <h2>¿Qué problemas has tenido?</h2>
+        
+        <div class="caja-contacto">
+            <textarea id="texto-problema" placeholder="Escribe aquí tu problema, duda o queja detalladamente..."></textarea>
+            <button onclick="enviarProblema()">Enviar Mensaje</button>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 ChainaMar. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- SCRIPTS DE LA PÁGINA -->
+    <script>
+        // Función para abrir/cerrar el menú desplegable
+        function toggleMenu() {
+            const menu = document.getElementById('menuDesplegable');
+            menu.classList.toggle('mostrar');
+        }
+
+        // Cierra el menú si se hace clic fuera de él
+        window.onclick = function(event) {
+            if (!event.target.matches('.menu-btn')) {
+                const menu = document.getElementById('menuDesplegable');
+                if (menu && menu.classList.contains('mostrar')) {
+                    menu.classList.remove('mostrar');
+                }
+            }
+        }
+
+        // Función para el botón de enviar problema
+        function enviarProblema() {
+            const texto = document.getElementById('texto-problema').value;
+            
+            if(texto.trim() === "") {
+                alert("Por favor, escribe tu problema antes de enviarlo.");
+            } else {
+                alert("¡Gracias por contactarnos! Hemos recibido tu mensaje y te responderemos lo más pronto posible.");
+                document.getElementById('texto-problema').value = "alessadnromonterrosa21@gmial.com"; // Vaciamos la caja después de enviar
+            }
+        }
+    </script>
+
+</body>
+</html>

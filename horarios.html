@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horarios de Atención - ChainaMar</title>
+    <style>
+        /* ESTILOS BASE Y TEMA NEÓN CHAINAMAR */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #1a0518;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ENCABEZADO ADAPTATIVO */
+        header {
+            background-color: #2c0b29;
+            border-bottom: 2px solid #eb25d1;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(235, 37, 209, 0.3);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.activo {
+            color: #eb25d1;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .contenedor {
+            max-width: 750px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 0 15px;
+            flex: 1;
+        }
+
+        h1 {
+            color: #ffd700;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #ddd;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* INDICADOR EN TIEMPO REAL */
+        .badge-estado {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .estado-tienda {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .abierto {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            border: 1px solid #4CAF50;
+        }
+
+        .cerrado {
+            background: rgba(255, 85, 85, 0.2);
+            color: #ff5555;
+            border: 1px solid #ff5555;
+        }
+
+        /* TARJETA DE HORARIOS */
+        .tarjeta-horarios {
+            background: #2c0b29;
+            border: 1px solid #eb25d1;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            margin-bottom: 25px;
+        }
+
+        .lista-dias {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .fila-dia {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 8px;
+            background: rgba(17, 24, 39, 0.6);
+            border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .fila-dia.hoy {
+            border-color: #ffd700;
+            background: rgba(235, 37, 209, 0.2);
+            box-shadow: 0 0 10px rgba(235, 37, 209, 0.3);
+        }
+
+        .nombre-dia {
+            font-weight: bold;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .etiqueta-hoy {
+            font-size: 10px;
+            background: #ffd700;
+            color: #1a0518;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .horas-dia {
+            color: #ffd700;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* NOTA DE SOPORTE DIGITAL */
+        .tarjeta-info {
+            background: rgba(235, 37, 209, 0.1);
+            border: 1px dashed #eb25d1;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .tarjeta-info strong {
+            color: #ffd700;
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            background-color: #2c0b29;
+            border-top: 1px solid #eb25d1;
+            text-align: center;
+            padding: 15px;
+            margin-top: auto;
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVO PARA PANTALLAS PEQUEÑAS */
+        @media (max-width: 480px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .fila-dia {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+
+            .horas-dia {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+
+
+ <header>
+        <div class="logo">💻 ChainaMar</div>
+        <div class="menu-container">
+            <nav id="menuDesplegable">
+                <a href="Index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="Nosotros.html">Acerca de Nosotros</a>
+                <a href="comentarios.html">Opiniones</a>
+
+            </nav>
+        </div>
+    </header>
+
+
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="contenedor">
+        <h1>⏰ Horarios de Atención</h1>
+        <p class="subtitulo">Visítanos en nuestra tienda física o realiza tus pedidos en línea.</p>
+
+        <!-- Estado en vivo de la tienda -->
+        <div class="badge-estado">
+            <span id="indicadorEstado" class="estado-tienda cerrado">Cargando estado...</span>
+        </div>
+
+        <!-- Lista de Horarios -->
+        <div class="tarjeta-horarios">
+            <div class="lista-dias">
+                <div class="fila-dia" id="dia-1">
+                    <span class="nombre-dia">Lunes</span>
+                    <span class="horas-dia">08:00 AM - 08:00 PM</span>
+                </div>
+                <div class="fila-dia" id="dia-2">
+                    <span class="nombre-dia">Martes</span>
+                    <span class="horas-dia">08:00 AM - 08:00 PM</span>
+                </div>
+                <div class="fila-dia" id="dia-3">
+                    <span class="nombre-dia">Miércoles</span>
+                    <span class="horas-dia">08:00 AM - 08:00 PM</span>
+                </div>
+                <div class="fila-dia" id="dia-4">
+                    <span class="nombre-dia">Jueves</span>
+                    <span class="horas-dia">08:00 AM - 08:00 PM</span>
+                </div>
+                <div class="fila-dia" id="dia-5">
+                    <span class="nombre-dia">Viernes</span>
+                    <span class="horas-dia">08:00 AM - 08:00 PM</span>
+                </div>
+                <div class="fila-dia" id="dia-6">
+                    <span class="nombre-dia">Sábado</span>
+                    <span class="horas-dia">09:00 AM - 06:00 PM</span>
+                </div>
+                <div class="fila-dia" id="dia-0">
+                    <span class="nombre-dia">Domingo</span>
+                    <span class="horas-dia">10:00 AM - 02:00 PM</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- NOTA SOBRE PEDIDOS EN LÍNEA -->
+        <div class="tarjeta-info">
+            🌐 <strong>Atención Web 24/7:</strong> Puedes realizar tus compras en nuestro sitio en cualquier momento. Los pedidos realizados fuera del horario presencial se procesarán a primera hora del siguiente día hábil.
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p><strong>ChainaMar</strong> — Tu tienda de tecnología favorita.</p>
+        <p>© 2026 Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const ahora = new Date();
+            const diaSemana = ahora.getDay(); // 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
+            const horaActual = ahora.getHours();
+
+            // 1. Resaltar el día actual
+            const elementoHoy = document.getElementById(`dia-${diaSemana}`);
+            if (elementoHoy) {
+                elementoHoy.classList.add('hoy');
+                const spanNombre = elementoHoy.querySelector('.nombre-dia');
+                spanNombre.innerHTML += ` <span class="etiqueta-hoy">Hoy</span>`;
+            }
+
+            // 2. Determinar si la tienda está abierta según la hora
+            const indicador = document.getElementById('indicadorEstado');
+            let estaAbierto = false;
+
+            if (diaSemana >= 1 && diaSemana <= 5) {
+                // Lunes a Viernes (8 AM a 8 PM)
+                if (horaActual >= 8 && horaActual < 20) estaAbierto = true;
+            } else if (diaSemana === 6) {
+                // Sábado (9 AM a 6 PM)
+                if (horaActual >= 9 && horaActual < 18) estaAbierto = true;
+            } else if (diaSemana === 0) {
+                // Domingo (10 AM a 2 PM)
+                if (horaActual >= 10 && horaActual < 14) estaAbierto = true;
+            }
+
+            // 3. Actualizar la etiqueta del estado
+            if (estaAbierto) {
+                indicador.className = "estado-tienda abierto";
+                indicador.innerHTML = "🟢 ¡Estamos Abiertos Ahora!";
+            } else {
+                indicador.className = "estado-tienda cerrado";
+                indicador.innerHTML = "🔴 Tienda Física Cerrada Por Ahora";
+            }
+        });
+    </script>
+</body>
+</html>

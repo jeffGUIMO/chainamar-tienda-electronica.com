@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <link rel="icon" type="image/png" href="https://www.shutterstock.com/image-photo/hand-touching-digital-shopping-cart-260nw-2765962315.jpg">
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotros | ChainaMar</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="estilo_nosotros.css">
+    <!-- ESTA ES LA LÍNEA QUE FALTABA PARA QUE FUNCIONEN LOS ÍCONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HEADER CON EL MENÚ DESPLEGABLE -->
+  <header>
+        <div class="logo">💻 ChainaMar</div>
+        <div class="menu-container">
+            <button class="menu-btn" onclick="toggleMenu(event)">Menú ☰</button>
+            <nav id="menuDesplegable">
+                <a href="index.html">Incio</a>
+                <a href="cuenta_usuario.html">Regístrate</a>
+                <a href="productos.html">Productos</a>
+                <a href="nosotros.html">Acerca de Nosotros</a>
+                <a href="mis_compras.html">Compras hechas</a>
+                <a href="favoritos.html">Productos favoritos</a> 
+                <a href="comentarios.html">Opiniones</a>
+                <a href="horarios.html">Horarios</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL: DISEÑO EN 3 COLUMNAS -->
+    <main class="contenedor-columnas">
+        
+        <!-- COLUMNA 1: VISTAS -->
+        <section class="caja-item">
+            <h2>Vistas</h2>
+            <div class="contenedor-digitos">
+                <div class="cuadro-digito" id="digito-1">0</div>
+                <div class="cuadro-digito" id="digito-2">0</div>
+                <div class="cuadro-digito" id="digito-3">0</div>
+                <div class="cuadro-digito" id="digito-4">0</div>
+            </div>
+        </section>
+
+        <!-- COLUMNA 2: ACERCA DE -->
+        <section class="caja-item">
+            <h2>Acerca de Nosotros</h2>
+            <div class="texto-interior">
+                <p>
+                    Bienvenidos a <strong>ChainaMar</strong>, tu destino número uno para la mejor tecnología. 
+                    Nacimos con la misión de llevar los equipos electrónicos más potentes y modernos directamente a tus manos. 
+                </p>
+                <p>
+                    Trabajamos directamente con las mejores marcas a nivel mundial para garantizar calidad, durabilidad y precios competitivos en computadoras y accesorios. 
+                    Nuestro compromiso es ofrecerte una experiencia tecnológica de primer nivel.
+                </p>
+            </div>
+        </section>
+
+        <!-- COLUMNA 3: UBICACIÓN -->
+        <section class="caja-item">
+            <h2>Ubicación</h2>
+            <div class="mapa-interior">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31016.9247653631!2d-89.51659345091873!3d13.741753760370836!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f62d1ca6c9b31e1%3A0xc1b066cf6473e04a!2sArmenia%2C%20Sonsonate%2C%20El%20Salvador!5e0!3m2!1ses!2ssv!4v1708000000000!5m2!1ses!2ssv" 
+                width="100%" height="250" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <p style="text-align: center; margin-top: 10px; font-weight: bold; color: #ffd700;">📍 Armenia, Sonsonate</p>
+        </section>
+
+    </main>
+
+    <!-- SECCIÓN DE TUS REDES SOCIALES -->
+    <section class="seccion-redes">
+        <h3>Síguenos en nuestras redes</h3>
+        <div class="social-container">
+            <a href="https://www.facebook.com/jefferson.guillen.324969" target="_blank" class="facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/jf_guillen_0/" target="_blank" class="instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.pinterest.com/alessandromonterrosa21/" target="_blank" class="pinterest">
+                <i class="fab fa-pinterest-p"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 ChainaMar. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('menuDesplegable');
+            menu.classList.toggle('mostrar');
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.menu-btn')) {
+                const menu = document.getElementById('menuDesplegable');
+                if (menu && menu.classList.contains('mostrar')) {
+                    menu.classList.remove('mostrar');
+                }
+            }
+        }
+
+        window.onload = function() {
+            let visitas = localStorage.getItem('visitasChainaMar');
+            if (!visitas) {
+                visitas = 1471; 
+            } else {
+                visitas = parseInt(visitas) + 1;
+            }
+            localStorage.setItem('visitasChainaMar', visitas);
+            
+            let visitasStr = visitas.toString().padStart(4, '0');
+            
+            document.getElementById('digito-1').innerText = visitasStr[0];
+            document.getElementById('digito-2').innerText = visitasStr[1];
+            document.getElementById('digito-3').innerText = visitasStr[2];
+            document.getElementById('digito-4').innerText = visitasStr[3];
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+
+
+
+<head>
+    <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtwqCh-hZzYfX6Vo2pwXHyDwO8EUbChLONBSusVS_0E8D0pFQ9Ckt6XOa9&s=10">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chainamar - El futuro en tus manos</title>
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        /* CABECERA Y NAVEGACIÓN */
+        header {
+            background-color: #2c0b29;
+            border-bottom: 2px solid #eb25d1;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .menu-container {
+            position: relative;
+        }
+
+        .menu-btn {
+            background: linear-gradient(90deg, #b4166d, #eb25d1);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(235, 37, 209, 0.4);
+        }
+
+        #menuDesplegable {
+            display: none;
+            position: absolute;
+            top: 120%;
+            right: 0;
+            background-color: #2c0b29;
+            border: 2px solid #eb25d1;
+            border-radius: 10px;
+            padding: 12px;
+            min-width: 220px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        #menuDesplegable.mostrar {
+            display: flex !important;
+        }
+
+        #menuDesplegable a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        #menuDesplegable a:hover {
+            background-color: #eb25d1;
+            color: #ffffff;
+        }
+
+        /* SLIDER GRANDE Y VISTOSO */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 550px; /* Imagen mucho más alta */
+            overflow: hidden;
+            background-color: #1a0518;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.8);
+        }
+
+        /* TEXTO A TODO ANCHO EN LA PARTE INFERIOR */
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%; /* Ocupa todo el ancho */
+            text-align: center;
+            background: linear-gradient(to top, rgba(26, 5, 24, 0.95) 75%, rgba(26, 5, 24, 0.2) 100%);
+            border-top: 3px solid #eb25d1;
+            padding: 25px 20px 20px 20px;
+            box-sizing: border-box;
+            backdrop-filter: blur(3px);
+        }
+
+        .slide-content h1 {
+            color: #ffd700;
+            font-size: 38px; /* Título muy grande y vistoso */
+            font-weight: 800;
+            margin: 0 0 8px 0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+            letter-spacing: 1px;
+        }
+
+        .slide-content p {
+            color: #ffffff;
+            font-size: 20px; /* Texto secundario claro y legible */
+            font-weight: 500;
+            margin: 0;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Adaptación en móviles */
+        @media (max-width: 600px) {
+            .slider-container {
+                height: 380px;
+            }
+            .slide-content {
+                padding: 15px 10px;
+            }
+            .slide-content h1 {
+                font-size: 24px;
+            }
+            .slide-content p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABECERA -->
+    <header>
+        <div class="logo">💻 ChainaMar</div>
+        <div class="menu-container">
+            <button class="menu-btn" onclick="toggleMenu(event)">Menú ☰</button>
+            <nav id="menuDesplegable">
+                <a href="cuenta_usuario.html">Regístrate</a>
+                <a href="productos.html">Productos</a>
+                <a href="nosotros.html">Acerca de Nosotros</a>
+                <a href="mis_compras.html">Compras hechas</a>
+                <a href="favoritos.html">Productos favoritos</a> 
+                <a href="comentarios.html">Opiniones</a>
+                <a href="horarios.html">Horarios</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SLIDER DINÁMICO -->
+    <section class="slider-container">
+        <div class="slide active">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1500&q=80" alt="Placa base">
+            <div class="slide-content">
+                <h1>Grandes Ofertas</h1>
+                <p>Todos los productos tecnológicos a un solo clic.</p>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=1500&q=80" alt="Setup Gamer">
+            <div class="slide-content">
+                <h1>Potencia Extrema</h1>
+                <p>Actualiza tu setup con el mejor hardware del mercado.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=1500&q=80" alt="Consola PS5">
+            <div class="slide-content">
+                <h1>Nueva Generación</h1>
+                <p>Descubre un nuevo nivel de realismo en videojuegos.</p>
+            </div>
+        </div>
+        
+        <div class="slide">
+            <img src="https://hyperspacelight.com/cdn/shop/articles/what-is-rgb-lighting.jpg" alt="Setup RGB">
+            <div class="slide-content">
+                <h1>Disfruta de la Tecnología</h1>
+                <p>Porque te lo mereces.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCRIPT DE CONTROL -->
+    <script>
+        // 1. ABRIR Y CERRAR MENÚ
+        function toggleMenu(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('menuDesplegable');
+            menu.classList.toggle('mostrar');
+        }
+
+        // Clic fuera del menú
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('menuDesplegable');
+            const btn = document.querySelector('.menu-btn');
+            if (menu && !menu.contains(event.target) && event.target !== btn) {
+                menu.classList.remove('mostrar');
+            }
+        });
+
+        // Presionar la tecla ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' || event.key === 'Esc' || event.keyCode === 27) {
+                const menu = document.getElementById('menuDesplegable');
+                if (menu) menu.classList.remove('mostrar');
+            }
+        });
+
+        // 2. CONTROL DEL SLIDER AUTOMÁTICO
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function avanzarSlide() {
+            if (slides.length === 0) return;
+            slides[slideIndex].classList.remove('active');
+            slideIndex = (slideIndex + 1) % slides.length;
+            slides[slideIndex].classList.add('active');
+        }
+
+        setInterval(avanzarSlide, 4000);
+    </script>
+</body>
+
+
+
+        <!-- Botones del Slider -->
+        <button class="control-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="control-btn next" onclick="moveSlide(1)">&#10095;</button>
+    </section>
+
+    <!-- CATÁLOGO DE PRODUCTOS -->
+    <section class="productos">
+        <h2>Productos Más Vendidos</h2>
+
+        <div class="grid">
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('Computadora Gamer', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80" alt="Computadora Gamer">
+                <h3>Computadora Gamer</h3>
+                <p>Procesador Intel Core i7, 16GB RAM, SSD 1TB.</p>
+                <div class="precio">$1,250</div>
+             <button onclick="abrirModal('Computadora Gamer', 1,250)">Comprar</button>
+            </div>
+
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('Laptop HP', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80" alt="Laptop HP">
+                <h3>Laptop HP</h3>
+                <p>Ideal para estudio, trabajo y entretenimiento.</p>
+                <div class="precio">$850</div>
+                <button onclick="abrirModal('Laptop HP', 850)">Comprar</button>
+          
+            </div>
+
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('PlayStation 5', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80" alt="PlayStation 5">
+                <h3>PlayStation 5</h3>
+                <p>Consola de última generación con SSD ultrarrápido.</p>
+                <div class="precio">$699</div>
+                <button onclick="abrirModal('PlayStation 5', 699)">Comprar</button>
+            </div>
+
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('Mouse Gamer RGB', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80" alt="Mouse Gamer RGB">
+                <h3>Mouse Gamer RGB</h3>
+                <p>Sensor óptico de alta precisión y luces RGB.</p>
+                <div class="precio">$45</div>
+                <button onclick="abrirModal('Mouse Gamer RGB', 45)">Comprar</button>
+            </div>
+
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('Tablet', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=800&q=80" alt="Tablet">
+                <h3>Tablet</h3>
+                <p>buena bateria y pantalla</p>
+                <div class="precio">$559</div>
+                 <button onclick="abrirModal('Tablet', 559)">Comprar</button>
+            </div>
+
+            <div class="card">
+                <span class="estrella-fav" onclick="toggleFavorito('Monitor 27', this)">☆</span>
+                <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80" alt="Monitor 27 pulgadas">
+                <h3>Monitor 27"</h3>
+                <p>Pantalla Full HD de 165Hz para gaming.</p>
+                <div class="precio">$299</div>
+                <button onclick="abrirModal('Monitor 27', 299)">Comprar</button>
+            </div>
+        </div>
+    </section>
+
+
+<!-- VENTANA FLOTANTE (MODAL) DE COMPRA CON TARJETA -->
+    <div id="ventanaCompra" class="modal-oculto">
+        <div class="modal-contenido animacion-entrada">
+            <span class="cerrar-modal" onclick="cerrarModal()">&times;</span>
+            
+            <div class="modal-cabecera">
+                <div class="icono-tarjeta">💳</div>
+                <h2>Pago Seguro</h2>
+                <p>Ingresa tus datos para confirmar tu pedido.</p>
+            </div>
+<br>
+            <!-- Formulario de Pago -->
+            <form id="formularioPago" onsubmit="procesarPago(event)">
+                <div class="grupo-input">
+                    <label for="titular">Tu nombre</label>
+                    <input type="text" id="titular" name="titular" placeholder="" maxlength="40" required>
+                </div>
+                <br>
+                <div class="grupo-input">
+                    <label for="tarjeta">Número de Tarjeta</label>
+                    <input type="text" id="tarjeta" name="tarjeta" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                </div>
+                <br>
+                <div class="fila-inputs">
+                    <div class="grupo-input medio">
+                        <label for="expiracion">Vencimiento</label>
+                        <input type="text" id="expiracion" name="expiracion" placeholder="MM/AA" maxlength="5" required>
+                    </div>
+                    <br>
+                    <div class="grupo-input medio">
+                        <label for="cvv">CVV</label>
+                        <input type="password" id="cvv" name="cvv" placeholder=" " maxlength="4" required>
+                    </div>
+                </div>
+<br>
+                <!-- Botón Dinámico con Gradiente -->
+                <button type="submit" id="btnConfirmar" class="btn-dinamico">
+                    <span class="texto-btn">Confirmar Compra</span>
+                    <div class="spinner oculto" id="iconoCarga"></div>
+                </button>
+            </form>
+            
+            <!-- Mensaje de éxito animado -->
+            <div id="mensajeExito" class="oculto">
+                <div class="circulo-exito">
+                    <span class="marca-verificacion">✔</span>
+                </div>
+                <h3 class="texto-exito">¡Compra Exitosa!</h3>
+                <p class="detalle-exito">Tu pago ha sido aprobado y tu pedido está en camino.</p>
+            </div>
+        </div>
+    </div>
+
+<!-- SCRIPT PARA CONTROLAR EL MODAL Y ENVIAR DATOS EN SEGUNDO PLANO -->
+
+
+
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p><strong>ChainaMar</strong></p>
+        <p>Tu tienda de tecnología favorita.</p>
+        <p>© 2026 Todos los derechos reservados.</p>
+   <!-- PIE DE PÁGINA -->
+ 
+    <!-- SCRIPT PRINCIPAL UNIFICADO -->
+    <script>
+    // Variable global para guardar temporalmente qué producto se va a comprar
+    let productoSeleccionado = { nombre: "Producto General", precio: 0 };
+
+    // ==========================================
+    // 1. CONTROL DE LA VENTANA FLOTANTE (MODAL)
+    // ==========================================
+    // Ahora recibe el Nombre y el Precio desde el botón del HTML
+    function abrirModal(nombre, precio) {
+        if (nombre && precio !== undefined) {
+            productoSeleccionado = {
+                nombre: nombre,
+                precio: parseFloat(precio)
+            };
+        }
+        document.getElementById("ventanaCompra").style.display = "flex";
+    }
+
+    function cerrarModal() {
+        document.getElementById("ventanaCompra").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+        let modal = document.getElementById("ventanaCompra");
+        if (event.target == modal) {
+            cerrarModal();
+        }
+    }
+
+    // ==========================================
+    // 2. FORMATEO AUTOMÁTICO DE INPUTS DE TARJETA
+    // ==========================================
+    document.addEventListener("DOMContentLoaded", function() {
+        const inputTarjeta = document.getElementById('tarjeta');
+        const inputExpiracion = document.getElementById('expiracion');
+
+        if (inputTarjeta) {
+            inputTarjeta.addEventListener('input', function (e) {
+                let valor = e.target.value.replace(/\D/g, ''); // Quita letras
+                valor = valor.replace(/(\d{4})/g, '$1 ').trim(); // Agrega espacio cada 4 dígitos
+                e.target.value = valor;
+            });
+        }
+
+        if (inputExpiracion) {
+            inputExpiracion.addEventListener('input', function (e) {
+                let valor = e.target.value.replace(/\D/g, '');
+                if (valor.length > 2) {
+                    valor = valor.substring(0, 2) + '/' + valor.substring(2, 4);
+                }
+                e.target.value = valor;
+            });
+        }
+    });
+
+    // ==========================================
+    // 3. PROCESAR PAGO Y GUARDAR EN ADMIN_COMPRAS
+    // ==========================================
+    function procesarPago(event) {
+        event.preventDefault(); // Evita que la página se recargue
+
+        const btn = document.getElementById("btnConfirmar");
+        const textoBtn = btn ? btn.querySelector(".texto-btn") : null;
+        const iconoCarga = document.getElementById("iconoCarga");
+        const formulario = document.getElementById("formularioPago");
+        const mensajeExito = document.getElementById("mensajeExito");
+        const cabeceraModal = document.querySelector(".modal-cabecera");
+
+        // Estado visual: Procesando
+        btn.disabled = true;
+        btn.classList.add("procesando");
+        if (textoBtn) textoBtn.textContent = "Procesando pago...";
+        if (iconoCarga) iconoCarga.classList.remove("oculto");
+
+        // Recolectar datos del usuario
+        const titular = document.getElementById("titular").value;
+        const usuarioSesion = JSON.parse(localStorage.getItem('usuarioChainaMar')) || {};
+
+        // Simular aprobación de pago
+        setTimeout(() => {
+            let ventas = JSON.parse(localStorage.getItem('ventasChainaMar')) || [];
+
+            // Guardar la compra REAL con el producto y precio dinámico
+            const nuevaOrden = {
+                id: 1000 + ventas.length + 1,
+                cliente: usuarioSesion.nombre || titular,
+                correo: usuarioSesion.correo || 'cliente@chainamar.com',
+                productos: [
+                    { 
+                        nombre: productoSeleccionado.nombre, 
+                        precio: productoSeleccionado.precio 
+                    }
+                ],
+                total: `$${productoSeleccionado.precio.toFixed(2)}`,
+                pagoConfirmado: true,
+                fecha: new Date().toLocaleString()
+            };
+
+            ventas.push(nuevaOrden);
+            localStorage.setItem('ventasChainaMar', JSON.stringify(ventas));
+
+            // Mostrar éxito
+            formulario.classList.add("oculto");
+            if (cabeceraModal) cabeceraModal.classList.add("oculto");
+            mensajeExito.classList.remove("oculto");
+
+            // Cerrar modal automáticamente
+            setTimeout(() => {
+                cerrarModal();
+
+                setTimeout(() => {
+                    formulario.reset();
+                    formulario.classList.remove("oculto");
+                    if (cabeceraModal) cabeceraModal.classList.remove("oculto");
+                    mensajeExito.classList.add("oculto");
+                    btn.disabled = false;
+                    btn.classList.remove("procesando");
+                    if (textoBtn) textoBtn.textContent = "Confirmar Compra";
+                    if (iconoCarga) iconoCarga.classList.add("oculto");
+                }, 500);
+            }, 2500);
+
+        }, 1200);
+    }
+
+    // ==========================================
+    // 4. SISTEMA DE FAVORITOS (ESTRELLAS)
+    // ==========================================
+    function toggleFavorito(nombreProducto, elementoEstrella) {
+        let favoritos = JSON.parse(localStorage.getItem('favoritosTienda')) || [];
+        
+        if (favoritos.includes(nombreProducto)) {
+            favoritos = favoritos.filter(item => item !== nombreProducto);
+            elementoEstrella.classList.remove('activa');
+            elementoEstrella.innerText = "☆";
+        } else {
+            favoritos.push(nombreProducto);
+            elementoEstrella.classList.add('activa');
+            elementoEstrella.innerText = "★";
+        }
+        
+        localStorage.setItem('favoritosTienda', JSON.stringify(favoritos));
+    }
+
+    // Cargar estado de estrellas guardadas
+    window.onload = function() {
+        let favoritos = JSON.parse(localStorage.getItem('favoritosTienda')) || [];
+        let estrellas = document.querySelectorAll('.estrella-fav');
+        
+        estrellas.forEach(estrella => {
+            let onclickAttr = estrella.getAttribute('onclick');
+            if(onclickAttr) {
+                let match = onclickAttr.match(/'([^']+)'/);
+                if (match && favoritos.includes(match[1])) {
+                    estrella.classList.add('activa');
+                    estrella.innerText = "★";
+                }
+            }
+        });
+    };
+
+    // ==========================================
+    // 5. MENÚ DESPLEGABLE DE NAVEGACIÓN
+    // ==========================================
+    function toggleMenu() {
+        const menu = document.getElementById('menuDesplegable');
+        if (menu) menu.classList.toggle('mostrar');
+    }
+</script>
+</body>
+</html>

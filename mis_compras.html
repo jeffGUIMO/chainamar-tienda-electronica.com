@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Compras - ChainaMar</title>
+    <style>
+        /* ESTILOS GENERALES Y TEMA NEÓN CHAINAMAR */
+        body {
+            background-color: #1a0518;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ENCABEZADO Y NAVEGACIÓN */
+        header {
+            background-color: #2c0b29;
+            border-bottom: 2px solid #eb25d1;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(235, 37, 209, 0.3);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.activo {
+            color: #eb25d1;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .contenedor {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: #ffd700;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+
+        /* TARJETAS DE PEDIDOS */
+        .tarjeta-pedido {
+            background: #2c0b29;
+            border: 1px solid #eb25d1;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .tarjeta-pedido:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(235, 37, 209, 0.4);
+        }
+
+        .cabecera-pedido {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(235, 37, 209, 0.3);
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .num-orden {
+            font-weight: bold;
+            color: #ffd700;
+            font-size: 18px;
+        }
+
+        .fecha-orden {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .estado-badge {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4CAF50;
+            border: 1px solid #4CAF50;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .cuerpo-pedido {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .info-producto h3 {
+            margin: 0 0 5px 0;
+            color: #fff;
+            font-size: 18px;
+        }
+
+        .info-producto p {
+            margin: 0;
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        .precio-total {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        /* ESTADO VACÍO (SIN COMPRAS) */
+        .sin-compras {
+            text-align: center;
+            background: #2c0b29;
+            border: 1px dashed #eb25d1;
+            border-radius: 12px;
+            padding: 50px 20px;
+            margin-top: 20px;
+        }
+
+        .sin-compras p {
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .btn-tienda {
+            background: linear-gradient(90deg, #b4166d, #eb25d1);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .btn-tienda:hover {
+            transform: scale(1.05);
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            background-color: #2c0b29;
+            border-top: 1px solid #eb25d1;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            color: #aaa;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO DE NAVEGACIÓN -->
+
+
+ <header>
+        <div class="logo">💻 ChainaMar</div>
+        <div class="menu-container">
+            <nav id="menuDesplegable">
+                <a href="index.html">Incio</a>
+                <a href="productos.html">Productos</a>
+                <a href="nosotros.html">Acerca de Nosotros</a>
+                <a href="comentarios.html">Opiniones</a>
+                <a href="horarios.html">Horarios</a>
+            </nav>
+        </div>
+    </header>
+
+
+
+
+    <!-- CONTENEDOR DE HISTORIAL -->
+    <div class="contenedor">
+        <h1>📦 Mis Compras</h1>
+        <p class="subtitulo">Revisa el historial de tus pedidos y su estado de entrega en tiempo real.</p>
+
+        <!-- Contenedor dinámico donde se cargarán los pedidos -->
+        <div id="contenedorPedidos"></div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p><strong>ChainaMar</strong> — Tu tienda de tecnología favorita.</p>
+        <p>© 2026 Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- SCRIPT PARA LEER Y MOSTRAR PEDIDOS DESDE LOCALSTORAGE -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            cargarHistorialCompras();
+        });
+
+        function cargarHistorialCompras() {
+            const contenedor = document.getElementById("contenedorPedidos");
+            
+            // Obtener compras desde localStorage
+            let ventas = JSON.parse(localStorage.getItem('ventasChainaMar')) || [];
+
+            // Si no hay compras registradas
+            if (ventas.length === 0) {
+                contenedor.innerHTML = `
+                    <div class="sin-compras">
+                        <p>🛒 Aún no has realizado ninguna compra en ChainaMar.</p>
+                        <a href="productos.html" class="btn-tienda">Ir al Catálogo de Productos</a>
+                    </div>
+                `;
+                return;
+            }
+
+            // Limpiar contenedor e imprimir compras (las más recientes primero)
+            contenedor.innerHTML = "";
+            ventas.reverse().forEach(orden => {
+                const nombreProducto = orden.productos && orden.productos.length > 0 
+                    ? orden.productos[0].nombre 
+                    : "Producto ChainaMar";
+
+                const tarjeta = document.createElement("div");
+                tarjeta.className = "tarjeta-pedido";
+                tarjeta.innerHTML = `
+                    <div class="cabecera-pedido">
+                        <div>
+                            <span class="num-orden">Orden #${orden.id}</span>
+                            <div class="fecha-orden">📅 ${orden.fecha}</div>
+                        </div>
+                        <span class="estado-badge">🟢 Pago Confirmado</span>
+                    </div>
+                    <div class="cuerpo-pedido">
+                        <div class="info-producto">
+                            <h3>${nombreProducto}</h3>
+                            <p>Comprado por: <strong>${orden.cliente}</strong> (${orden.correo})</p>
+                        </div>
+                        <div class="precio-total">${orden.total}</div>
+                    </div>
+                `;
+                contenedor.appendChild(tarjeta);
+            });
+        }
+    </script>
+</body>
+</html>

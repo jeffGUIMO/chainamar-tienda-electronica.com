@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+
+    <link rel="icon" type="image/png" href="https://www.shutterstock.com/image-photo/hand-touching-digital-shopping-cart-260nw-2765962315.jpg">
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Cuenta | ChainaMar</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="estilo_cuentas.css">
+</head>
+<body>
+
+  <header>
+        <div class="logo">💻 ChainaMar</div>
+        <div class="menu-container">
+            <button class="menu-btn" onclick="toggleMenu(event)">Menú ☰</button>
+            <nav id="menuDesplegable">
+                <a href="index.html">Inicio</a>
+                <a href="cuenta_usuario.html">Regístrate</a>
+                <a href="productos.html">Productos</a>
+                <a href="nosotros.html">Acerca de Nosotros</a>
+                <a href="mis_compras.html">Compras hechas</a>
+                <a href="favoritos.html">Productos favoritos</a> 
+                <a href="comentarios.html">Opiniones</a>
+                <a href="horarios.html">Horarios</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor-cuenta">
+        
+        <!-- FORMULARIO DE REGISTRO / LOGIN -->
+        <section class="caja-formulario" id="seccion-registro">
+            <h2>Registro de Cliente</h2>
+            <form id="form-registro" onsubmit="guardarRegistro(event)">
+                <div class="campo">
+                    <label>Nombre Completo:</label>
+                    <input type="text" id="nombre-cliente" required placeholder="Ej. Jefferson Guillén">
+                </div>
+                <div class="campo">
+                    <label>Correo Electrónico:</label>
+                    <input type="email" id="correo-cliente" required placeholder="correo@ejemplo.com">
+                </div>
+                <button type="submit" class="btn-guardar">Registrarme</button>
+            </form>
+        </section>
+
+        <!-- PERFIL DEL CLIENTE ACTIVO (Oculto al inicio) -->
+        <section class="caja-formulario oculto" id="seccion-perfil">
+            <h2>Bienvenido/a, <span id="nombre-activo"></span></h2>
+            <p class="txt-sub">Estado de cuenta: <strong style="color: #4CAF50;">Sesión Activa 🟢</strong></p>
+            
+            <button class="btn-compra-demo" onclick="simularCompra()">🛍️ Simular Compra de Prueba</button>
+            <button class="btn-cerrar" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </section>
+
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('menuDesplegable').classList.toggle('mostrar');
+        }
+
+        // Cargar datos al abrir la página
+        window.onload = function() {
+            const usuarioGuardado = localStorage.getItem('usuarioChainaMar');
+            if (usuarioGuardado) {
+                mostrarPerfil(JSON.parse(usuarioGuardado));
+            }
+        };
+
+        function guardarRegistro(e) {
+            e.preventDefault();
+            const usuario = {
+                nombre: document.getElementById('nombre-cliente').value,
+                correo: document.getElementById('correo-cliente').value
+            };
+            
+            localStorage.setItem('usuarioChainaMar', JSON.stringify(usuario));
+            mostrarPerfil(usuario);
+        }
+
+        function mostrarPerfil(usuario) {
+            document.getElementById('seccion-registro').classList.add('oculto');
+            document.getElementById('seccion-perfil').classList.remove('oculto');
+            document.getElementById('nombre-activo').innerText = usuario.nombre;
+        }
+
+        function cerrarSesion() {
+            localStorage.removeItem('usuarioChainaMar');
+            location.reload();
+        }
+
+        function simularCompra() {
+            const usuario = JSON.parse(localStorage.getItem('usuarioChainaMar'));
+            
+            let historial = JSON.parse(localStorage.getItem('ventasChainaMar')) || [];
+            
+            const nuevaOrden = {
+                id: 1000 + historial.length + 1,
+                cliente: usuario.nombre,
+                correo: usuario.correo,
+                productos: [
+                    { nombre: "Teclado Mecánico RGB", precio: 65 },
+                    { nombre: "Mouse Pad Gamer XL", precio: 20 }
+                ],
+                total: "$85.00",
+                pagoConfirmado: true,
+                fecha: new Date().toLocaleString()
+            };
+
+            historial.push(nueva_orden);
+            localStorage.setItem('ventasChainaMar', JSON.stringify(historial));
+
+            alert("✅ ¡Compra realizada con éxito! Revisa la página 'Ver Historial de Ventas'.");
+        }
+    </script>
+</body>
+</html>

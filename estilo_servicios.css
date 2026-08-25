@@ -1,0 +1,90 @@
+/* =========================================
+   DISEÑO EXCLUSIVO DE SERVICIO AL CLIENTE
+   ========================================= */
+
+/* RESET BÁSICO Y REGLA ANTI-DESBORDAMIENTO */
+* {
+    box-sizing: border-box; /* Asegura que los bordes y padding no agranden las cajas */
+    margin: 0;
+    padding: 0;
+}
+
+/* Hacer que imágenes y mapas nunca superen el ancho del celular */
+img, iframe {
+    max-width: 100% !important;
+    height: auto;
+}
+
+/* Evita que aparezca la barra de desplazamiento horizontal no deseada */
+body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+
+
+.contenedor-servicio {
+    padding: 50px 40px;
+    max-width: 800px;
+    margin: 80px auto; /* Lo centra en la pantalla y le da espacio arriba y abajo */
+    text-align: center;
+    background: rgba(0, 0, 0, 0.4); /* Fondo semi-transparente oscuro */
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.contenedor-servicio h2 {
+    color: #ffd700; /* Texto dorado */
+    font-size: 45px; /* Letra bien grande como pediste */
+    margin-bottom: 30px;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+}
+
+.caja-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#texto-problema {
+    width: 100%;
+    height: 220px; /* Caja de texto alta */
+    background-color: #2c0b29; /* Fondo morado oscuro, NO blanco */
+    color: white;
+    border: 2px solid #eb25d1;
+    border-radius: 10px;
+    padding: 20px;
+    font-size: 18px;
+    resize: vertical; /* Permite al usuario estirar la caja hacia abajo */
+    outline: none;
+    font-family: inherit;
+}
+
+#texto-problema::placeholder {
+    color: #b0a8b0; /* Color grisáceo para el texto de sugerencia */
+}
+
+/* Efecto cuando el cliente hace clic para escribir */
+#texto-problema:focus {
+    border-color: #ffd700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.caja-contacto button {
+    background: linear-gradient(90deg, #b4166d, #eb25d1);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    align-self: center; /* Centra el botón */
+    margin-top: 10px;
+}
+
+.caja-contacto button:hover {
+    transform: scale(1.05); /* Efecto de crecimiento */
+    box-shadow: 0 5px 15px rgba(235, 37, 209, 0.6);
+}

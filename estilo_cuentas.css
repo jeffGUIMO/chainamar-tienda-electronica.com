@@ -1,0 +1,162 @@
+/* =========================================
+   ESTILOS DE USUARIO Y REGISTRO DE VENTAS
+   ========================================= */
+
+.contenedor-cuenta, .contenedor-historial {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* CAJA DEL FORMULARIO DE REGISTRO */
+.caja-formulario {
+    background: rgba(44, 11, 41, 0.9);
+    border: 2px solid #eb25d1;
+    border-radius: 15px;
+    padding: 35px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    color: white;
+}
+
+.caja-formulario h2 {
+    color: #ffd700;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.campo {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.campo input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #eb25d1;
+    background: #111827;
+    color: white;
+    font-size: 16px;
+}
+
+/* BOTONES */
+.btn-guardar, .btn-compra-demo {
+    background: linear-gradient(90deg, #b4166d, #eb25d1);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    transition: transform 0.2s ease;
+}
+
+.btn-guardar:hover, .btn-compra-demo:hover {
+    transform: scale(1.02);
+}
+
+.btn-cerrar {
+    background: transparent;
+    border: 1px solid red;
+    color: red;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* TARJETAS DE HISTORIAL DE VENTAS */
+.contenedor-historial h2 {
+    color: #ffd700;
+    text-align: center;
+    font-size: 32px;
+}
+
+.subtitulo-admin {
+    color: #ccc;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.grid-pedidos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tarjeta-pedido {
+    background: rgba(20, 20, 30, 0.95);
+    border: 1px solid #eb25d1;
+    border-radius: 12px;
+    padding: 20px;
+    color: white;
+}
+
+.encabezado-pedido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.id-orden {
+    font-weight: bold;
+    color: #ffd700;
+    font-size: 18px;
+}
+
+.badge-pago {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badge-pago.confirmado {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+    border: 1px solid #4CAF50;
+}
+
+.badge-pago.pendiente {
+    background: rgba(244, 67, 54, 0.2);
+    color: #F44336;
+    border: 1px solid #F44336;
+}
+
+.lista-productos {
+    background: rgba(0,0,0,0.3);
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.lista-productos ul {
+    margin-left: 20px;
+    margin-top: 5px;
+}
+
+.monto-total {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 10px;
+}
+
+.monto-total span {
+    color: #ffd700;
+}

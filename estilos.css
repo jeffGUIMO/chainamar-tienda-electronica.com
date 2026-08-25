@@ -1,0 +1,745 @@
+/* =========================================
+   1. RESET Y VARIABLES (SISTEMA DE DISEÑO)
+   ========================================= */
+
+/* RESET BÁSICO Y REGLA ANTI-DESBORDAMIENTO */
+* {
+    box-sizing: border-box; /* Asegura que los bordes y padding no agranden las cajas */
+    margin: 0;
+    padding: 0;
+}
+
+/* Hacer que imágenes y mapas nunca superen el ancho del celular */
+img, iframe {
+    max-width: 100% !important;
+    height: auto;
+}
+
+/* Evita que aparezca la barra de desplazamiento horizontal no deseada */
+body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+
+
+/* Cuadrícula adaptable para productos */
+.grid {
+    display: grid;
+    /* Los productos se acomodan solos según el espacio disponible */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+    gap: 20px;
+    padding: 20px;
+}
+
+
+:root {
+    --bg-main: #68036396;
+    --header-bg: linear-gradient(90deg, #b4166d, #eb25d1);
+    --primary-blue: #2563eb;
+    --primary-blue-hover: #1d4ed8;
+    --text-dark: #0f172a;
+    --text-light: #f8fafc;
+    --card-bg: rgba(90, 16, 16, 0.75); /* Ajustado para mayor legibilidad del texto blanco */
+    --gold: #ffd700;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body { 
+    background: var(--bg-main);
+}
+
+/* =========================================
+   2. HEADER & NAVEGACIÓN
+   ========================================= */
+header {
+    background: var(--header-bg);
+    color: var(--text-light);
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: color 0.3s ease;
+}
+
+/* =========================================
+   NUEVO MENÚ DESPLEGABLE
+   ========================================= */
+.menu-container {
+    position: relative;
+}
+
+/* El botón que dice "Menú" */
+.menu-btn {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    padding: 10px 20px;
+    font-size: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+
+
+.menu-btn:hover {
+    background: white;
+    color: #b4166d;
+}
+
+
+
+
+/* La caja flotante del menú */
+#menuDesplegable {
+    position: absolute;
+    top: 75px; /* Lo coloca justo debajo del botón */
+    right: 0;
+    background: linear-gradient(180deg, #b4166d, #eb25d1); /* Mantiene tu estilo de colores */
+    border-radius: 30px;
+    box-shadow: 0 40px 40px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+    min-height: 200px;
+
+    overflow: hidden;
+    z-index: 3000;
+    
+    /* Configuración para la animación (oculto por defecto) */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-15px);
+    transition: all 0.3s ease;
+}
+
+/* Clase que se activa con JavaScript para mostrarlo */
+#menuDesplegable.mostrar {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Estilo de cada enlace dentro del menú */
+
+#menuDesplegable a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+    margin: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background 0.3s ease, padding-left 0.3s ease;
+    cursor: pointer;
+    
+    white-space: nowrap; 
+}
+
+
+/* Quitar el borde inferior al último enlace */
+#menuDesplegable a:last-child {
+    border-bottom: none;
+}
+
+/* Efecto al pasar el mouse por los enlaces */
+#menuDesplegable a:hover {
+    background: rgba(0, 0, 0, 0.2);
+    color: #ffd700;
+    padding-left: 25px; /* Pequeño movimiento hacia la derecha al hacer hover */
+}
+
+
+/* =========================================
+   3. SLIDER (HERO SECTION)
+   ========================================= */
+.slider-container {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 10;
+}
+
+.slide img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.5);
+    z-index: -1;
+}
+
+.slide-content {
+    background: rgba(0, 0, 0, 0.65);
+    color: #ffffff; /* Corregido: El rojo oscuro original (#b61a1a) era ilegible en fondos oscuros */
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    transform: translateY(20px);
+    transition: transform 0.8s ease;
+}
+
+.slide.active .slide-content {
+    transform: translateY(0);
+}
+
+.slide-content h1 {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.slide-content p {
+    font-size: 20px;
+}
+
+/* CONTROLES DEL SLIDER */
+.control-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 100;
+    border-radius: 50%;
+    transition: background 0.3s, color 0.3s;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--text-dark);
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+/* =========================================
+   4. SECCIÓN DE PRODUCTOS & TARJETAS
+   ========================================= */
+.productos {
+    padding: 60px 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.productos h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #ffffff; /* Corregido: Mejor contraste que el morado oscuro original (#4919b8) */
+    font-size: 35px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    transition: transform 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative; /* Clave para posicionar la estrella favorita de forma absoluta */
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+/* Estilo para la estrella de favoritos en el catálogo */
+.estrella-fav {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 28px;
+    color: #cbd5e1; /* Gris suave por defecto en lugar de rojo para indicar que está inactiva */
+    cursor: pointer;
+    transition: color 0.3s, transform 0.2s;
+    user-select: none;
+    z-index: 5;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5); /* Asegura que se lea sobre la imagen */
+}
+
+.estrella-fav:hover {
+    transform: scale(1.2);
+}
+
+.estrella-fav.activa {
+    color: var(--gold);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 15px 15px 5px;
+    color: #ffffff; /* Corregido: Mejor contraste en la tarjeta oscura */
+}
+
+.card p {
+    padding: 0 15px;
+    color: #f1f5f9;
+    flex-grow: 1;
+}
+
+.precio {
+    color: #60a5fa; /* Azul un poco más brillante para que destaque en el fondo oscuro */
+    font-size: 22px;
+    font-weight: bold;
+    padding: 15px;
+}
+
+.card button {
+    width: calc(100% - 30px);
+    margin: 0 15px 15px;
+    padding: 12px;
+    border: none;
+    background: var(--primary-blue);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    transition: background 0.3s;
+}
+
+.card button:hover {
+    background: var(--primary-blue-hover);
+}
+
+/* =========================================
+   5. FOOTER
+   ========================================= */
+footer {
+    background: #111827;
+    color: rgb(39, 171, 204);
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* =========================================
+   6. ESTILOS PARA LAS VENTANAS FLOTANTES (MODALES)
+   ========================================= */
+.modal-oculto {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================
+   ESTILOS DE USUARIO Y REGISTRO DE VENTAS
+   ========================================= */
+
+.contenedor-cuenta, .contenedor-historial {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* CAJA DEL FORMULARIO DE REGISTRO */
+.caja-formulario {
+    background: rgba(44, 11, 41, 0.9);
+    border: 2px solid #eb25d1;
+    border-radius: 15px;
+    padding: 35px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    color: white;
+}
+
+.caja-formulario h2 {
+    color: #ffd700;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.campo {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.campo input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #eb25d1;
+    background: #111827;
+    color: white;
+    font-size: 16px;
+}
+
+/* BOTONES */
+.btn-guardar, .btn-compra-demo {
+    background: linear-gradient(90deg, #b4166d, #eb25d1);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    transition: transform 0.2s ease;
+}
+
+.btn-guardar:hover, .btn-compra-demo:hover {
+    transform: scale(1.02);
+}
+
+.btn-cerrar {
+    background: transparent;
+    border: 1px solid red;
+    color: red;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* TARJETAS DE HISTORIAL DE VENTAS */
+.contenedor-historial h2 {
+    color: #ffd700;
+    text-align: center;
+    font-size: 32px;
+}
+
+.subtitulo-admin {
+    color: #ccc;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.grid-pedidos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tarjeta-pedido {
+    background: rgba(20, 20, 30, 0.95);
+    border: 1px solid #eb25d1;
+    border-radius: 12px;
+    padding: 20px;
+    color: white;
+}
+
+.encabezado-pedido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.id-orden {
+    font-weight: bold;
+    color: #ffd700;
+    font-size: 18px;
+}
+
+.badge-pago {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badge-pago.confirmado {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+    border: 1px solid #4CAF50;
+}
+
+.badge-pago.pendiente {
+    background: rgba(244, 67, 54, 0.2);
+    color: #F44336;
+    border: 1px solid #F44336;
+}
+
+/* =========================================
+   ESTILOS DE LA VENTANA MODAL DE PAGO
+   ========================================= */
+
+/* Fondo oscuro transparente que cubre toda la pantalla */
+#ventanaCompra {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* Oscurece la pantalla de atrás */
+    display: none; /* Oculto por defecto hasta llamar abrirModal() */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Se asegura de estar por encima de todo */
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+/* Caja Flotante Centrada */
+.modal-contenido {
+    background: #2c0b29; /* Fondo morado oscuro de ChainaMar */
+    border: 2px solid #eb25d1; /* Borde rosado brillante */
+    box-shadow: 0 0 25px rgba(235, 37, 209, 0.4);
+    border-radius: 16px;
+    padding: 30px;
+    width: 100%;
+    max-width: 420px;
+    color: white;
+    position: relative;
+    animation: entradaModal 0.3s ease-out;
+}
+
+@keyframes entradaModal {
+    from { transform: translateY(-30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Botón 'X' de cierre */
+.cerrar-modal {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 28px;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.cerrar-modal:hover {
+    color: #eb25d1;
+}
+
+/* Cabecera del Pago */
+.modal-cabecera {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.icono-tarjeta {
+    font-size: 40px;
+    margin-bottom: 5px;
+}
+
+.modal-cabecera h2 {
+    color: #ffd700;
+    margin: 5px 0;
+    font-size: 24px;
+}
+
+.modal-cabecera p {
+    color: #ddd;
+    font-size: 14px;
+}
+
+/* Formulario de Inputs */
+.grupo-input {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.grupo-input label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #eb25d1;
+}
+
+.grupo-input input {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #eb25d1;
+    background: #111827;
+    color: white;
+    font-size: 10px;
+    outline: none;
+}
+
+.grupo-input input:focus {
+    border-color: #ffd700;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+
+.fila-inputs {
+    display: flex;
+    gap: 12px;
+}
+
+.grupo-input.medio {
+    flex: 1;
+}
+
+/* Botón Dinámico de Confirmación */
+.btn-dinamico {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #b4166d, #eb25d1);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.btn-dinamico:hover {
+    transform: scale(1.02);
+}
+
+/* Mensaje de Éxito */
+#mensajeExito {
+    text-align: center;
+    padding: 15px 0;
+}
+
+.circulo-exito {
+    width: 60px;
+    height: 60px;
+    background: #4CAF50;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 15px auto;
+    font-size: 30px;
+    color: white;
+}
+
+.texto-exito {
+    color: #ffd700;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.detalle-exito {
+    color: #ddd;
+    font-size: 14px;
+}
+
+.oculto {
+    display: none !important;
+}
+
+
+
+.lista-productos {
+    background: rgba(0,0,0,0.3);
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.lista-productos ul {
+    margin-left: 20px;
+    margin-top: 5px;
+}
+
+.monto-total {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 10px;
+}
+
+.monto-total span {
+    color: #ffd700;
+}
+
+
+
+/* RESET BÁSICO Y REGLA ANTI-DESBORDAMIENTO */
+* {
+    box-sizing: border-box; /* Asegura que los bordes y padding no agranden las cajas */
+    margin: 0;
+    padding: 0;
+}
+
+/* Hacer que imágenes y mapas nunca superen el ancho del celular */
+img, iframe {
+    max-width: 100% !important;
+    height: auto;
+}
+
+/* Evita que aparezca la barra de desplazamiento horizontal no deseada */
+body {
+    overflow-x: hidden;
+    width: 100%;
+}

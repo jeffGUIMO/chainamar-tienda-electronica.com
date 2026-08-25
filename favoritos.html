@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Favoritos - ChainaMar</title>
+    <style>
+        /* ESTILOS GENERALES Y TEMA NEÓN CHAINAMAR */
+        body {
+            background-color: #1a0518;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ENCABEZADO Y NAVEGACIÓN */
+        header {
+            background-color: #2c0b29;
+            border-bottom: 2px solid #eb25d1;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(235, 37, 209, 0.3);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffd700;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.activo {
+            color: #eb25d1;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .contenedor {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: #ffd700;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+
+        /* GRID DE PRODUCTOS FAVORITOS */
+        .grid-favoritos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .tarjeta-fav {
+            background: #2c0b29;
+            border: 1px solid #eb25d1;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .tarjeta-fav:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 20px rgba(235, 37, 209, 0.4);
+        }
+
+        .tarjeta-fav img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tarjeta-fav h3 {
+            color: #fff;
+            margin: 0 0 10px 0;
+            font-size: 20px;
+        }
+
+        .precio-fav {
+            color: #ffd700;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .acciones-fav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-comprar {
+            flex: 2;
+            background: linear-gradient(90deg, #b4166d, #eb25d1);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-comprar:hover {
+            transform: scale(1.03);
+        }
+
+        .btn-eliminar {
+            flex: 1;
+            background: #4a151b;
+            color: #ff5555;
+            border: 1px solid #ff5555;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-eliminar:hover {
+            background: #ff5555;
+            color: white;
+        }
+
+        /* ESTADO VACÍO */
+        .sin-favoritos {
+            text-align: center;
+            background: #2c0b29;
+            border: 1px dashed #eb25d1;
+            border-radius: 12px;
+            padding: 50px 20px;
+            margin-top: 20px;
+        }
+
+        .sin-favoritos p {
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .btn-tienda {
+            background: linear-gradient(90deg, #b4166d, #eb25d1);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* MODAL DE PAGO FLOTANTE */
+        #ventanaCompra {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .modal-contenido {
+            background: #2c0b29;
+            border: 2px solid #eb25d1;
+            box-shadow: 0 0 25px rgba(235, 37, 209, 0.4);
+            border-radius: 16px;
+            padding: 30px;
+            width: 100%;
+            max-width: 420px;
+            color: white;
+            position: relative;
+        }
+
+        .cerrar-modal {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            font-size: 28px;
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        .modal-cabecera { text-align: center; margin-bottom: 20px; }
+        .modal-cabecera h2 { color: #ffd700; margin: 5px 0; }
+        .grupo-input { display: flex; flex-direction: column; gap: 5px; margin-top: 12px; }
+        .grupo-input label { font-size: 13px; font-weight: bold; color: #eb25d1; }
+        .grupo-input input { padding: 10px; border-radius: 8px; border: 1px solid #eb25d1; background: #111827; color: white; }
+        .btn-dinamico { width: 100%; padding: 12px; background: linear-gradient(90deg, #b4166d, #eb25d1); border: none; border-radius: 8px; color: white; font-weight: bold; margin-top: 20px; cursor: pointer; }
+        .oculto { display: none !important; }
+        #mensajeExito { text-align: center; padding: 20px 0; }
+        .circulo-exito { width: 50px; height: 50px; background: #4CAF50; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 10px auto; font-size: 25px; }
+
+        footer {
+            background-color: #2c0b29;
+            border-top: 1px solid #eb25d1;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            color: #aaa;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVEGACIÓN -->
+ <header>
+        <div class="logo">💻 ChainaMar</div>
+        <div class="menu-container">
+        <div class="menu-container">
+            <nav id="menuDesplegable">
+                <a href="index.html">Inicio</a>
+                <a href="cuenta_usuario.html">Regístrate</a>
+                <a href="productos.html">Productos</a>
+                <a href="nosotros.html">Acerca de Nosotros</a>
+                <a href="mis_compras.html">Compras hechas</a> 
+                <a href="comentarios.html">Opiniones</a>
+                <a href="horarios.html">Horarios</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="contenedor">
+        <h1>⭐ Mis Productos Favoritos</h1>
+        <p class="subtitulo">Tus artículos guardados listos para comprar en cualquier momento.</p>
+
+        <div id="gridFavoritos" class="grid-favoritos"></div>
+    </div>
+
+    <!-- MODAL DE PAGO FLOTANTE -->
+    <div id="ventanaCompra">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal()">&times;</span>
+            <div class="modal-cabecera">
+                <div style="font-size: 35px;">💳</div>
+                <h2>Pago Seguro</h2>
+                <p id="detallesProductoModal" style="color: #ffd700; font-weight: bold; margin-top: 5px;"></p>
+            </div>
+
+            <form id="formularioPago" onsubmit="procesarPago(event)">
+                <div class="grupo-input">
+                    <label for="titular">Nombre en la tarjeta</label>
+                    <input type="text" id="titular" required placeholder="Ej. Jefferson Guillén">
+                </div>
+                <div class="grupo-input">
+                    <label for="tarjeta">Número de tarjeta</label>
+                    <input type="text" id="tarjeta" required placeholder="0000 0000 0000 0000" maxlength="19">
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <div class="grupo-input" style="flex:1;">
+                        <label for="expiracion">Vencimiento</label>
+                        <input type="text" id="expiracion" required placeholder="MM/AA" maxlength="5">
+                    </div>
+                    <div class="grupo-input" style="flex:1;">
+                        <label for="cvv">CVV</label>
+                        <input type="password" id="cvv" required placeholder="123" maxlength="4">
+                    </div>
+                </div>
+                <button type="submit" id="btnConfirmar" class="btn-dinamico">
+                    <span class="texto-btn">Confirmar Compra</span>
+                </button>
+            </form>
+
+            <div id="mensajeExito" class="oculto">
+                <div class="circulo-exito">✔</div>
+                <h3 style="color: #ffd700;">¡Compra Exitosa!</h3>
+                <p style="color: #ddd; font-size: 14px;">Tu pedido ha sido guardado correctamente.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p><strong>ChainaMar</strong> — Tu tienda de tecnología favorita.</p>
+        <p>© 2026 Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- SCRIPT DE LÓGICA -->
+    <script>
+        let productoSeleccionado = { nombre: "", precio: 0 };
+
+        // Base de datos de referencia para precios e imágenes
+        const catalogoBase = {
+            "Monitor 27": { precio: 299, img: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=500&q=80" },
+            "Laptop Gamer RGB": { precio: 1100, img: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=500&q=80" },
+            "Mouse Inalámbrico": { precio: 25, img: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=500&q=80" },
+            "Teclado Mecánico": { precio: 85, img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=500&q=80" },
+            "Audífonos Gamer": { precio: 65, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80" }
+        };
+
+        document.addEventListener("DOMContentLoaded", function() {
+            cargarFavoritos();
+        });
+
+        // 1. Cargar y renderizar la lista de favoritos
+        function cargarFavoritos() {
+            const grid = document.getElementById("gridFavoritos");
+            let favoritos = JSON.parse(localStorage.getItem('favoritosTienda')) || [];
+
+            if (favoritos.length === 0) {
+                grid.innerHTML = `
+                    <div class="sin-favoritos" style="grid-column: 1 / -1;">
+                        <p>⭐ Aún no has agregado ningún producto a tus favoritos.</p>
+                        <a href="productos.html" class="btn-tienda">Explorar Productos</a>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = "";
+            favoritos.forEach(item => {
+                const nombre = typeof item === 'object' ? item.nombre : item;
+                const info = catalogoBase[nombre] || { 
+                    precio: typeof item === 'object' ? item.precio : 99, 
+                    img: "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=500&q=80" 
+                };
+
+                const tarjeta = document.createElement("div");
+                tarjeta.className = "tarjeta-fav";
+                tarjeta.innerHTML = `
+                    <div>
+                        <img src="${info.img}" alt="${nombre}">
+                        <h3>${nombre}</h3>
+                        <div class="precio-fav">$${info.precio.toFixed(2)}</div>
+                    </div>
+                    <div class="acciones-fav">
+                        <button class="btn-comprar" onclick="abrirModal('${nombre}', ${info.precio})">Comprar</button>
+                        <button class="btn-eliminar" onclick="eliminarFavorito('${nombre}')">🗑️</button>
+                    </div>
+                `;
+                grid.appendChild(tarjeta);
+            });
+        }
+
+        // 2. Eliminar un producto de favoritos
+        function eliminarFavorito(nombreProducto) {
+            let favoritos = JSON.parse(localStorage.getItem('favoritosTienda')) || [];
+            favoritos = favoritos.filter(item => {
+                const nombre = typeof item === 'object' ? item.nombre : item;
+                return nombre !== nombreProducto;
+            });
+            localStorage.setItem('favoritosTienda', JSON.stringify(favoritos));
+            cargarFavoritos();
+        }
+
+        // 3. Modal y Procesamiento de Pago
+        function abrirModal(nombre, precio) {
+            productoSeleccionado = { nombre: nombre, precio: parseFloat(precio) };
+            document.getElementById("detallesProductoModal").textContent = `${nombre} - $${precio.toFixed(2)}`;
+            document.getElementById("ventanaCompra").style.display = "flex";
+        }
+
+        function cerrarModal() {
+            document.getElementById("ventanaCompra").style.display = "none";
+        }
+
+        function procesarPago(event) {
+            event.preventDefault();
+
+            const btn = document.getElementById("btnConfirmar");
+            const formulario = document.getElementById("formularioPago");
+            const mensajeExito = document.getElementById("mensajeExito");
+            const titular = document.getElementById("titular").value;
+            const usuarioSesion = JSON.parse(localStorage.getItem('usuarioChainaMar')) || {};
+
+            btn.disabled = true;
+
+            setTimeout(() => {
+                let ventas = JSON.parse(localStorage.getItem('ventasChainaMar')) || [];
+
+                const nuevaOrden = {
+                    id: 1000 + ventas.length + 1,
+                    cliente: usuarioSesion.nombre || titular,
+                    correo: usuarioSesion.correo || 'cliente@chainamar.com',
+                    productos: [{ nombre: productoSeleccionado.nombre, precio: productoSeleccionado.precio }],
+                    total: `$${productoSeleccionado.precio.toFixed(2)}`,
+                    pagoConfirmado: true,
+                    fecha: new Date().toLocaleString()
+                };
+
+                ventas.push(nuevaOrden);
+                localStorage.setItem('ventasChainaMar', JSON.stringify(ventas));
+
+                formulario.classList.add("oculto");
+                mensajeExito.classList.remove("oculto");
+
+                setTimeout(() => {
+                    cerrarModal();
+                    setTimeout(() => {
+                        formulario.reset();
+                        formulario.classList.remove("oculto");
+                        mensajeExito.classList.add("oculto");
+                        btn.disabled = false;
+                    }, 500);
+                }, 2000);
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
